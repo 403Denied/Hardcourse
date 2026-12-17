@@ -94,6 +94,9 @@ public final class HardcourseDiscordExtras extends ListenerAdapter implements Li
                 levelString = (season != null ? season + "-" : "") + String.valueOf(level).replace(".0", "");
             }
             embed.addField("Level", levelString, false);
+        }).chatTag(player -> {
+            UUID uuid = player.getUniqueId();
+            return checkpointDatabase.getSeason(uuid) + "-" + String.valueOf(checkpointDatabase.getLevel(uuid)).replace(".0", "");
         });
     }
 
